@@ -31,19 +31,45 @@ session survives the switch.
   add-on configures) and [Moonlight](https://moonlight-stream.org/) on the
   client
 - KDE Plasma 6 running on **Wayland** (KWin with `zkde_screencast_unstable_v1`)
-- `kscreen` (`kscreen-doctor`), `wayland`, `python`
-- Arch Linux (x86_64) — the package is Arch-specific; the scripts work on any
-  distro if installed by hand
+- `kscreen-doctor` (Arch: `kscreen`, Fedora: `libkscreen`), `wayland`,
+  `python3`
+- Arch Linux or Fedora Linux (x86_64) using the included packages; the scripts
+  work on any distro if installed by hand with `make install`
 
 ## Install
+
+Install Sunshine from the official
+[LizardByte website](https://app.lizardbyte.dev/Sunshine/). The Flatpak build
+is not supported.
+
+### Arch Linux
 
 ```bash
 makepkg -si
 ```
 
+### Fedora Linux and other distributions
+
+Install the build dependencies (Fedora example):
+
+```bash
+sudo dnf install git gcc make pkgconf-pkg-config wayland-devel
+```
+
+Then build and install from the checkout:
+
+```bash
+make
+sudo make install
+```
+
+`make install` preserves an existing `/etc/phantom-display.conf`.
+
 Then grant KWin permission for the helper. The package installs
 `/usr/share/applications/phantom-display.kwin.desktop`; KWin picks it up
 automatically (log out and back in if you just installed it).
+
+## Configuration
 
 Configure your connectors in `/etc/phantom-display.conf` (or
 `~/.config/phantom-display.conf`):
@@ -116,7 +142,7 @@ systemd user-service override so Sunshine retains it after future restarts:
 
 ```bash
 mkdir -p ~/.config/systemd/user/app-dev.lizardbyte.app.Sunshine.service.d
-install -m0644 sunshine-wayland.override.conf \
+install -m0644 /usr/share/doc/phantom-display/sunshine-wayland.override.conf \
   ~/.config/systemd/user/app-dev.lizardbyte.app.Sunshine.service.d/override.conf
 systemctl --user daemon-reload
 ```

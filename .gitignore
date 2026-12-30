@@ -14,3 +14,5 @@ zkde-screencast-unstable-v1-protocol.c
 *.pkg.tar.zst
 *.pkg.tar.xz
 *.pkg.tar.gz
+*.rpm
+rpmbuild/
